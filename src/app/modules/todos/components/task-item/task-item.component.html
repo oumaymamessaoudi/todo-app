@@ -1,0 +1,23 @@
+<div class="task-item"
+     [class.completed]="task.completed"
+     [class.overdue]="isOverdue">
+
+  <h3>
+    {{ task.title }}
+    <span *ngIf="task.completed" class="tick">✔</span>
+  </h3>
+
+  <p>{{ task.description }}</p>
+
+  <small [class.overdue-text]="isOverdue">
+    Priorité: {{ task.priority }} |
+    Échéance: {{ task.dueDate | date }}
+    <span *ngIf="isOverdue" class="overdue-message"> - Date dépassée !</span>
+  </small>
+
+  <div class="actions">
+    <button (click)="onToggle()">{{ task.completed ? 'Annuler' : 'Valider' }}</button>
+    <button (click)="onEdit()">Modifier</button>
+    <button (click)="onDelete()">Supprimer</button>
+  </div>
+</div>

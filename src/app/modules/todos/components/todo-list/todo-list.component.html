@@ -1,0 +1,16 @@
+<div class="todo-header">
+  <h2>Mes tâches</h2>
+  <button (click)="logout()">Déconnexion</button>
+</div>
+
+<app-task-form *ngIf="!editingTask" (submitTask)="addTaskHandler($event)"></app-task-form>
+<app-task-form *ngIf="editingTask" [initial]="editingTask" (submitTask)="updateTaskHandler($event)"></app-task-form>
+
+<div class="tasks-list">
+  <app-task-item *ngFor="let task of tasks$ | async"
+                 [task]="task"
+                 (toggle)="toggleTaskHandler($event)"
+                 (edit)="editTaskHandler($event)"
+                 (delete)="deleteTaskHandler($event)">
+  </app-task-item>
+</div>

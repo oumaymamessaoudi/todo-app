@@ -1,0 +1,24 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="task-form">
+  <!-- Titre -->
+  <input formControlName="title" placeholder="Titre" />
+  <div class="error" *ngIf="form.get('title')?.touched && form.get('title')?.invalid">
+    Le titre est requis.
+  </div>
+
+  <!-- Description -->
+  <textarea formControlName="description" placeholder="Description"></textarea>
+
+  <!-- Priorité -->
+  <input type="number" formControlName="priority" min="1" max="5" placeholder="Priorité" />
+  <div class="error" *ngIf="form.get('priority')?.touched && form.get('priority')?.invalid">
+    La priorité doit être comprise entre 1 et 5.
+  </div>
+
+  <!-- Date d'échéance -->
+  <input type="date" formControlName="dueDate" [min]="minDate" />
+  <div class="error" *ngIf="form.get('dueDate')?.touched && form.get('dueDate')?.invalid">
+    La date d'échéance est requise.
+  </div>
+
+  <button type="submit">Enregistrer</button>
+</form>
